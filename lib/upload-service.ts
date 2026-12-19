@@ -84,11 +84,10 @@ export class UploadService {
 
   constructor(baseUrl: string = API_BASE_URL, getHeaders?: GetHeaders) {
     this.baseUrl = baseUrl.replace(/\/$/, '');
+    // Callers pass the widget's own headers (widget token or the site's
+    // publishable key). No build-time key: it would ship in the public bundle.
     this.getHeaders = getHeaders || (() => ({
       'Content-Type': 'application/json',
-      ...(process.env.NEXT_PUBLIC_GATEWAY_API_KEY || process.env.NEXT_PUBLIC_API_KEY
-        ? { Authorization: `Bearer ${process.env.NEXT_PUBLIC_GATEWAY_API_KEY || process.env.NEXT_PUBLIC_API_KEY}` }
-        : {}),
     }));
   }
 

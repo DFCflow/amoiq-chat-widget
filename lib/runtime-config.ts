@@ -6,13 +6,14 @@ const RUNTIME_WIDGET_TOKEN_STORAGE_KEY = 'amoiq_widget_token';
  * 1) URL query params (publishableKey / siteKey / apiKey)
  * 2) window.ChatWidgetConfig.publishableKey / siteKey / apiKey
  * 3) localStorage cache from previous successful runtime injection
- * 4) build-time public env vars
+ *
+ * There is no build-time fallback: a NEXT_PUBLIC_* key is inlined into the
+ * public bundle and would be sent for every site. Each embed passes its own
+ * site's publishable key (SOC-04 follow-up).
  */
 export function getRuntimePublishableKey(): string | null {
-  const envKey = process.env.NEXT_PUBLIC_GATEWAY_API_KEY || process.env.NEXT_PUBLIC_API_KEY;
-
   if (typeof window === 'undefined') {
-    return envKey || null;
+    return null;
   }
 
   try {
@@ -56,7 +57,7 @@ export function getRuntimePublishableKey(): string | null {
     // Ignore localStorage access failures.
   }
 
-  return envKey || null;
+  return null;
 }
 
 // Backward-compatible alias while callers migrate to publishable-key naming.

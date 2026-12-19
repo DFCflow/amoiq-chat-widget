@@ -31,13 +31,12 @@ Create a `.env.local` file:
 
 ```env
 NEXT_PUBLIC_GATEWAY_URL=https://api-gateway.amoiq.com
-NEXT_PUBLIC_GATEWAY_API_KEY=your-jwt-token-optional
 ```
 
 **Important:**
 - **`NEXT_PUBLIC_GATEWAY_URL`** (Required): Gateway URL - all connections (HTTP and WebSocket) go through gateway
-- **`NEXT_PUBLIC_GATEWAY_API_KEY`** (Optional fallback): Legacy public bootstrap key for local/dev use
-  - Browser-side keys are treated as publishable bootstrap credentials, not secrets
+- **No API key variable.** The widget no longer reads `NEXT_PUBLIC_GATEWAY_API_KEY` / `NEXT_PUBLIC_API_KEY`: a `NEXT_PUBLIC_*` value is built into the public bundle. Each embed passes its own site's publishable key (`ChatWidgetConfig.publishableKey` or the `publishableKey` URL parameter); on `/test`, paste it into the form.
+  - Publishable keys are bootstrap credentials checked against the site's domain, not secrets
   - Gateway resolves tenant/integration from `X-Website-Domain` / `X-Website-Origin`
   - Runtime HTTP and Socket.IO should use the short-lived widget JWTs returned by `/webchat/session` and `/webchat/init`
 - **Deprecated variables:**
