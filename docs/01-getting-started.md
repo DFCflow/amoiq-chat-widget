@@ -61,12 +61,11 @@ Create a `.env.local` file:
 
 ```env
 NEXT_PUBLIC_GATEWAY_URL=https://api-gateway.amoiq.com
-NEXT_PUBLIC_GATEWAY_API_KEY=your-api-key-optional
 ```
 
 **Important:**
 - **`NEXT_PUBLIC_GATEWAY_URL`** (Required): Gateway URL - all connections go through gateway
-- **`NEXT_PUBLIC_GATEWAY_API_KEY`** (Optional): API key for Gateway authentication
+- **No API key variable.** The widget no longer reads `NEXT_PUBLIC_GATEWAY_API_KEY` / `NEXT_PUBLIC_API_KEY`: a `NEXT_PUBLIC_*` value is built into the public bundle. Each embed passes its own site's publishable key (`ChatWidgetConfig.publishableKey` or the `publishableKey` URL parameter); on `/test`, paste it into the form.
 - **Deprecated variables:**
   - `NEXT_PUBLIC_API_URL` - Use `NEXT_PUBLIC_GATEWAY_URL` instead
   - `NEXT_PUBLIC_WS_URL` - Use `NEXT_PUBLIC_GATEWAY_URL` instead

@@ -23,9 +23,7 @@ export default function TestPage() {
   const [tenantId, setTenantId] = useState('');
   const [siteId, setSiteId] = useState('');
   const [openInNewTab, setOpenInNewTab] = useState(true);
-  const [publishableKey, setPublishableKey] = useState(
-    process.env.NEXT_PUBLIC_GATEWAY_API_KEY || ''
-  );
+  const [publishableKey, setPublishableKey] = useState('');
 
   useEffect(() => {
     setIsMounted(true);
@@ -60,7 +58,7 @@ export default function TestPage() {
         <strong>What the widget needs to work</strong>
         <ul style={{ margin: '8px 0 0 0', paddingLeft: 20, color: '#475569' }}>
           <li><strong>Domain</strong> – Must match a domain in your webchat integration (<code>webchat_integration</code>). Gateway uses it to resolve tenant and route requests.</li>
-          <li><strong>Publishable key</strong> – For local dev, set <code>NEXT_PUBLIC_GATEWAY_API_KEY</code> in <code>.env</code> or paste it below. The test page passes it as <code>publishableKey</code> so the widget can bootstrap with your localhost integration.</li>
+          <li><strong>Publishable key</strong> – For local dev, paste your localhost integration's key below (it is never built into the bundle). The test page passes it as <code>publishableKey</code> so the widget can bootstrap with your localhost integration.</li>
           <li><strong>Tenant ID</strong> (optional) – Gateway can resolve from domain if not provided.</li>
           <li><strong>Site ID</strong> (optional) – For multi-site tenants.</li>
         </ul>
